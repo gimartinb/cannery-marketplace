@@ -9,6 +9,7 @@ import { trpc } from "@/lib/trpc";
 import { Txt } from "@/lib/siteText";
 import { StoreHoursList } from "@/components/StoreHours";
 import { FeaturedReviews } from "@/components/Reviews";
+import { GiftCardBand } from "@/components/GiftCards";
 
 
 const highlightTones = ["clay", "sun", "cafe"] as const;
@@ -34,6 +35,7 @@ export default function Home() {
 
       {productHighlights.length > 0 && <section className="maker-products-section" aria-labelledby="maker-products-title"><div className="site-container"><div className="maker-products-heading"><div><p className="eyebrow"><Txt k="home.products.eyebrow" /></p><h2 className="display" id="maker-products-title"><Txt k="home.products.title" /></h2></div><p><Txt k="home.products.body" /></p></div><div className="maker-product-grid">{productHighlights.map((product, index) => { const inner = <>{product.imageUrl && <img className="maker-product-photo" src={product.imageUrl} alt="" loading="lazy" decoding="async" />}<span className="maker-product-category">{product.category}</span><h3>{product.title}</h3><p>{product.description}</p>{product.makerSlug && product.makerName && <strong>{product.makerName} <ArrowRight size={14} /></strong>}</>; return <article className={`maker-product-card maker-product-${highlightTones[index % highlightTones.length]}${product.imageUrl ? " has-photo" : ""}`} key={product.id}>{product.makerSlug ? <Link href={`/vendors/${product.makerSlug}`}>{inner}</Link> : <div className="maker-product-body">{inner}</div>}</article>; })}</div></div></section>}
 
+      <GiftCardBand />
       <FeaturedReviews />
 
       <section className="community-creed" aria-labelledby="community-title"><div className="site-container community-creed-grid"><div><p className="eyebrow"><Txt k="home.community.eyebrow" /></p><h2 className="display" id="community-title"><Txt k="home.community.title" /></h2></div><div className="community-creed-copy"><p className="body-large"><Txt k="home.community.body" /></p><div className="community-values"><span><Txt k="home.community.value1" /></span><span><Txt k="home.community.value2" /></span><span><Txt k="home.community.value3" /></span></div></div></div></section>

@@ -15,6 +15,7 @@ const MakerPortal = lazy(() => import("./pages/MakerPortal"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const RequestQuote = lazy(() => import("./pages/RequestQuote"));
 const ReviewsPage = lazy(() => import("./pages/ReviewsPage"));
+const GiftCardsPage = lazy(() => import("./pages/GiftCardsPage"));
 const VendorProfile = lazy(() => import("./pages/VendorProfile"));
 const Vendors = lazy(() => import("./pages/Vendors"));
 
@@ -43,6 +44,7 @@ function Router() {
     <Route path="/apply" component={Apply} />
     <Route path="/become-a-vendor" component={BecomeVendor} />
     <Route path="/reviews" component={ReviewsPage} />
+    <Route path="/gift-cards" component={GiftCardsPage} />
     <Route path="/gifts" component={Gifts} />
     <Route path="/request-a-quote" component={RequestQuote} />
     <Route path="/admin" component={SecureAdmin} />

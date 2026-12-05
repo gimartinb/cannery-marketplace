@@ -19,6 +19,7 @@ import { ownerReviewSchema, reviewEditSchema, reviewSubmitSchema } from "../shar
 import { deleteReviewPhoto } from "./media";
 import { parseStoreHours, storeHoursSchema } from "../shared/storeHours";
 import { marketplaceSocialSchema, parseMarketplaceSocials } from "../shared/marketplaceSocial";
+import { giftCardUrlSchema } from "../shared/giftCards";
 import { assertFeaturedRoom, featuredOverview, setFeatured, syncFeaturedHistory, trimFeatured } from "./featured";
 import { fixAllListingAddresses, fixListingAddress, redirectFor } from "./listingAddress";
 import { addressMatchesName, suggestedAddress } from "../shared/listingAddress";
@@ -83,7 +84,7 @@ export const publicRouter = router({
     }),
   }),
   settings: router({
-    public: publicProcedure.query(async ({ ctx }) => ({ giftBoxesEnabled: await giftBoxesEnabled(ctx.db), socials: parseMarketplaceSocials(await getSiteSetting(ctx.db, "marketplace_socials", "")) })),
+    public: publicProcedure.query(async ({ ctx }) => ({ giftBoxesEnabled: await giftBoxesEnabled(ctx.db), socials: parseMarketplaceSocials(await getSiteSetting(ctx.db, "marketplace_socials", "")), giftCardUrl: await getSiteSetting(ctx.db, "gift_card_url", "") })),
     // Published site text (only wording the owners changed). Pages also get this in the HTML.
     siteText: publicProcedure.query(({ ctx }) => publishedSiteText(ctx.db)),
     // Store hours, holidays, and special hours (managed in the Store hours tab).
@@ -363,6 +364,7 @@ export const adminRouter = router({
     }),
     fixListingAddress: adminProcedure.input(z.object({ id: z.number().int().positive() })).mutation(async ({ ctx, input }) => ({ fixed: await fixListingAddress(ctx.db, input.id) })),
     fixAllListingAddresses: adminProcedure.mutation(async ({ ctx }) => ({ fixed: await fixAllListingAddresses(ctx.db) })),
+    saveGiftCardUrl: adminProcedure.input(giftCardUrlSchema).mutation(async ({ ctx, input }) => { await setSiteSetting(ctx.db, "gift_card_url", input.url); return { success: true }; }),
     saveMarketplaceSocials: adminProcedure.input(marketplaceSocialSchema).mutation(async ({ ctx, input }) => { await setSiteSetting(ctx.db, "marketplace_socials", JSON.stringify(input)); return { success: true }; }),
     saveStoreHours: adminProcedure.input(storeHoursSchema).mutation(async ({ ctx, input }) => {
       const ids = new Set(input.specials.map((item) => item.id));
