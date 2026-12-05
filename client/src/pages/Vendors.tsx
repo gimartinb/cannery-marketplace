@@ -59,9 +59,9 @@ export default function Vendors() {
             </div>
             <div className={`maker-spotlight-grid count-${spotlight.length}`}>
               {spotlight.map((vendor) => <article className="spotlight-card" key={vendor.slug}>
-                <Link href={`/vendors/${vendor.slug}`} className={`spotlight-photo vendor-tone-${vendor.tone}`} aria-label={`Meet ${vendor.name}`}>
-                  {vendor.photoUrl ? <img src={vendor.photoUrl} alt={`${vendor.name}, a ${vendor.category} maker at The Cannery Marketplace`} width="800" height="600" loading="lazy" decoding="async" /> : <span className="vendor-initials">{vendor.initials}</span>}
-                  <span className="spotlight-ribbon"><Award size={13} /> <Txt k="makers.card.featured" /></span>
+                <Link href={`/vendors/${vendor.slug}`} className={`spotlight-photo vendor-tone-${vendor.tone}`} aria-label={`Featured maker: meet ${vendor.name}`}>
+                  {vendor.photoUrl ? <img src={vendor.photoUrl} alt={`${vendor.name}, a ${vendor.category} maker at The Cannery Marketplace`} width="800" height="600" loading="lazy" decoding="async" /> : <span className="vendor-initials" aria-hidden="true">{vendor.initials}</span>}
+                  <span className="spotlight-ribbon" aria-hidden="true"><Award size={13} /> <Txt k="makers.card.featured" /></span>
                 </Link>
                 <div className="spotlight-copy">
                   <span className="spotlight-category">{vendor.category}</span>
@@ -87,10 +87,10 @@ export default function Vendors() {
             {directory.isLoading ? <div className="directory-empty"><Loader2 size={19} className="animate-spin" /><h3>Loading makers…</h3></div> : visibleVendors.length > 0 ? <div className="vendor-grid">
               {visibleVendors.map((vendor) => (
                 <article className={`vendor-card${vendor.featured ? " is-featured" : ""}`} key={vendor.slug}>
-                  <Link href={`/vendors/${vendor.slug}`} className={`vendor-placeholder vendor-tone-${vendor.tone}`} aria-label={`View ${vendor.name} profile`}>
-                    {vendor.featured && <span className="vendor-card-ribbon"><Award size={12} /> <Txt k="makers.card.featured" /></span>}
+                  <Link href={`/vendors/${vendor.slug}`} className={`vendor-placeholder vendor-tone-${vendor.tone}`} aria-label={`${vendor.featured ? "Featured maker: " : ""}View ${vendor.name} profile`}>
+                    {vendor.featured && <span className="vendor-card-ribbon" aria-hidden="true"><Award size={12} /> <Txt k="makers.card.featured" /></span>}
                     {vendor.photoUrl && <img className="vendor-photo" src={vendor.photoUrl} alt={`${vendor.name}, a ${vendor.category} maker at The Cannery Marketplace`} width="800" height="800" loading="lazy" decoding="async" />}
-                                        <span className="vendor-initials">{vendor.initials}</span>
+                                        <span className="vendor-initials" aria-hidden="true">{vendor.initials}</span>
                                       </Link>
                   <div className="vendor-card-copy">
                     <div className="vendor-card-meta"><span>{vendor.category}</span></div>

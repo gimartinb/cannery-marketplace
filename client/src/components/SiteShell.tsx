@@ -59,4 +59,20 @@ export function Footer() {
   return <><footer className="site-footer"><div className="site-container footer-main"><div className="footer-brand"><img className="footer-mark" src={logo} alt="The Cannery Marketplace logo" width="1173" height="618" loading="lazy" decoding="async" /><p><Txt k="shared.footer.tagline" /></p></div><div><p className="footer-heading">Explore</p><ul className="footer-list"><li><Link href="/">Home</Link></li><li><Link href="/about">About the marketplace</Link></li><li><Link href="/vendors">Meet the makers</Link></li>{(publicSettings?.giftBoxesEnabled === true || ownerPreview) && <li><Link href="/gifts">Gift boxes</Link></li>}<li><Link href="/reviews"><Txt k="shared.footer.reviews" /></Link></li><li><Link href="/become-a-vendor">Become a vendor</Link></li><li><Link href="/contact">Contact us</Link></li></ul></div><div><p className="footer-heading">Connect</p><ul className="footer-list"><li><a href={`tel:+1${phone.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "")}`}>{phone}</a></li></ul><div className="footer-socials" aria-label="Social media"><a className="social-link" href={`mailto:${plain("shared.business.email")}`} aria-label="Email The Cannery Marketplace" title={plain("shared.business.email")}><Mail size={16} /></a><FooterSocialIcons /></div></div></div><div className="site-container footer-base"><span>© {new Date().getFullYear()} The Cannery Marketplace. All rights reserved.</span><span><Txt k="shared.business.addressLine1" />, <Txt k="shared.business.addressLine2" /></span></div></footer></>;
 }
 
-export default function SiteShell({ children }: { children: ReactNode }) { return <div className="site-shell"><HoursNotice /><FollowBar /><Header />{children}<Footer /></div>; }
+/** "Skip to content": the first stop for keyboard users, so they can jump past the menu. */
+function SkipLink() {
+  return <a className="skip-link" href="#main-content" onClick={(event) => {
+    const main = document.querySelector("main");
+    if (!main) return;
+    event.preventDefault();
+    main.setAttribute("tabindex", "-1");
+    main.focus();
+    main.scrollIntoView();
+  }}>Skip to content</a>;
+}
+
+export default function SiteShell({ children }: { children: ReactNode }) {
+  // Every page's main region is the skip link's target.
+  useEffect(() => { const main = document.querySelector("main"); if (main && !main.id) main.id = "main-content"; });
+  return <div className="site-shell"><SkipLink /><HoursNotice /><FollowBar /><Header />{children}<Footer /></div>;
+}

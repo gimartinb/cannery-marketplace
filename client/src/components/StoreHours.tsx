@@ -35,5 +35,5 @@ export function HoursNotice() {
   const hours = useStoreHours();
   const soon = upcomingSpecials(hours, storeToday(), hours.noticeDays)[0];
   if (!soon) return null;
-  return <div className="hours-notice" role="status"><CalendarDays size={14} /> <strong>{soon.label}</strong> <span>({formatDateRange(soon.start, soon.end)}):</span> <span>{specialText(soon)}</span> <a href="/contact#hours">See hours</a></div>;
+  return <aside aria-label="Store hours notice" className="hours-notice"><CalendarDays size={14} /> <strong>{soon.label}</strong> <span>({formatDateRange(soon.start, soon.end)}):</span> <span>{specialText(soon)}</span> <a href="/contact#hours">See hours</a></aside>;
 }

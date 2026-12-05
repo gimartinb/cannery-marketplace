@@ -12,7 +12,7 @@ export default function NotFound() {
   };
 
   return (
-    <><PageMeta noIndex title="Page not found" description="The requested page could not be found." /><div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
+    <><PageMeta noIndex title="Page not found" description="The requested page could not be found." /><main className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
       <Card className="w-full max-w-lg mx-4 shadow-lg border-0 bg-white/80 backdrop-blur-sm">
         <CardContent className="pt-8 pb-8 text-center">
           <div className="flex justify-center mb-6">
@@ -48,6 +48,6 @@ export default function NotFound() {
           </div>
         </CardContent>
       </Card>
-    </div></>
+    </main></>
   );
 }

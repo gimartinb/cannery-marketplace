@@ -19,10 +19,10 @@ export function FollowBar() {
   const links = useMarketplaceSocials();
   const kinds = filled(links);
   if (!kinds.length) return null;
-  return <div className="follow-bar"><div className="site-container follow-bar-inner">
+  return <aside aria-label="Follow The Cannery on social media" className="follow-bar"><div className="site-container follow-bar-inner">
     <p><strong><Txt k="shared.follow.title" /></strong><span className="follow-bar-body"><Txt k="shared.follow.body" /></span></p>
     <div className="follow-bar-links">{kinds.map((kind) => { const Icon = SOCIAL_ICON[kind]; return <a key={kind} href={links[kind]} target="_blank" rel="noopener noreferrer" aria-label={`Follow The Cannery Marketplace on ${SOCIAL_LABEL[kind]}`}><Icon size={14} /><span>{SOCIAL_LABEL[kind]}</span></a>; })}</div>
-  </div></div>;
+  </div></aside>;
 }
 
 /** Small icons in the footer. */

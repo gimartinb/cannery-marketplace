@@ -55,7 +55,7 @@ export default function CategoriesPanel() {
         <button className="danger-button compact-button" type="button" disabled={busy} onClick={() => { setEditing(null); setDeleting({ id: row.id, moveTo: "" }); }}><Trash2 size={13} /> Delete</button>
       </div>}
     </div>)}
-      <div className="category-other"><span><Tags size={15} /></span><div><strong>Other</strong><small>Built in and always last. Makers who choose it type their own category, which you can keep or change in the Review queue.</small></div></div>
+      <div className="category-other"><span><Tags size={15} /></span><div><strong>Other</strong><small>Built in and always last. Makers who choose it can say what they make; you pick the final category in the Review queue.</small></div></div>
     </div>}
     {(list.data?.unlisted ?? []).length > 0 && <div className="secure-admin-card category-unlisted">
       <h3>In use but not on the list</h3>
