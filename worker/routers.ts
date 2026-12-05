@@ -51,6 +51,8 @@ const highlightInput = z.object({
   endsAt: z.date().nullish(),
 }).refine((value) => !value.startsAt || !value.endsAt || value.endsAt > value.startsAt, { message: "must be after the start date", path: ["endsAt"] });
 
+// Gift cards start on; owners can hide them.
+const giftCardsEnabled = async (db: Parameters<typeof getSiteSetting>[0]) => (await getSiteSetting(db, "gift_cards_enabled", "true")) === "true";
 const giftBoxesEnabled = async (db: Parameters<typeof getSiteSetting>[0]) => (await getSiteSetting(db, "gift_boxes_enabled", "false")) === "true";
 
 /** A one way fingerprint of the sender's network address, used only to slow down spam. */
@@ -84,7 +86,7 @@ export const publicRouter = router({
     }),
   }),
   settings: router({
-    public: publicProcedure.query(async ({ ctx }) => ({ giftBoxesEnabled: await giftBoxesEnabled(ctx.db), socials: parseMarketplaceSocials(await getSiteSetting(ctx.db, "marketplace_socials", "")), giftCardUrl: await getSiteSetting(ctx.db, "gift_card_url", "") })),
+    public: publicProcedure.query(async ({ ctx }) => ({ giftBoxesEnabled: await giftBoxesEnabled(ctx.db), socials: parseMarketplaceSocials(await getSiteSetting(ctx.db, "marketplace_socials", "")), giftCardUrl: await getSiteSetting(ctx.db, "gift_card_url", ""), giftCardsEnabled: await giftCardsEnabled(ctx.db) })),
     // Published site text (only wording the owners changed). Pages also get this in the HTML.
     siteText: publicProcedure.query(({ ctx }) => publishedSiteText(ctx.db)),
     // Store hours, holidays, and special hours (managed in the Store hours tab).
@@ -364,6 +366,7 @@ export const adminRouter = router({
     }),
     fixListingAddress: adminProcedure.input(z.object({ id: z.number().int().positive() })).mutation(async ({ ctx, input }) => ({ fixed: await fixListingAddress(ctx.db, input.id) })),
     fixAllListingAddresses: adminProcedure.mutation(async ({ ctx }) => ({ fixed: await fixAllListingAddresses(ctx.db) })),
+    setGiftCardsEnabled: adminProcedure.input(z.object({ enabled: z.boolean() })).mutation(async ({ ctx, input }) => { await setSiteSetting(ctx.db, "gift_cards_enabled", String(input.enabled)); return { success: true }; }),
     saveGiftCardUrl: adminProcedure.input(giftCardUrlSchema).mutation(async ({ ctx, input }) => { await setSiteSetting(ctx.db, "gift_card_url", input.url); return { success: true }; }),
     saveMarketplaceSocials: adminProcedure.input(marketplaceSocialSchema).mutation(async ({ ctx, input }) => { await setSiteSetting(ctx.db, "marketplace_socials", JSON.stringify(input)); return { success: true }; }),
     saveStoreHours: adminProcedure.input(storeHoursSchema).mutation(async ({ ctx, input }) => {

@@ -118,6 +118,7 @@ export async function resolvePage(db: Database, pathname: string): Promise<PageM
 
   let index = route.index;
   if (pathname === "/gifts") index = (await getSiteSetting(db, "gift_boxes_enabled", "false")) === "true";
+  if (pathname === "/gift-cards") index = (await getSiteSetting(db, "gift_cards_enabled", "true")) === "true";
   const jsonLd: object[] = [];
   if (pathname === "/") jsonLd.push(
     { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: SITE_NAME, publisher: { "@id": `${SITE_URL}/#marketplace` }, inLanguage: "en-US" },
@@ -231,9 +232,10 @@ export async function sitemapXml(env: Env) {
   const db = createDb(env.DB);
   const today = new Date().toISOString().slice(0, 10);
   const giftsOn = (await getSiteSetting(db, "gift_boxes_enabled", "false")) === "true";
+  const giftCardsOn = (await getSiteSetting(db, "gift_cards_enabled", "true")) === "true";
   const vendors = await db.select({ slug: vendorProfiles.slug, updatedAt: vendorProfiles.updatedAt, featured: vendorProfiles.featured }).from(vendorProfiles).where(eq(vendorProfiles.active, true)).orderBy(asc(vendorProfiles.slug));
   const entries = [
-    ...Object.entries(STATIC_ROUTES).filter(([path, route]) => route.index && (path !== "/gifts" || giftsOn)).map(([path, route]) => ({ loc: `${SITE_URL}${path}`, lastmod: today, changefreq: route.changefreq || "monthly", priority: route.priority ?? 0.5 })),
+    ...Object.entries(STATIC_ROUTES).filter(([path, route]) => route.index && (path !== "/gifts" || giftsOn) && (path !== "/gift-cards" || giftCardsOn)).map(([path, route]) => ({ loc: `${SITE_URL}${path}`, lastmod: today, changefreq: route.changefreq || "monthly", priority: route.priority ?? 0.5 })),
     ...vendors.map((vendor) => ({ loc: `${SITE_URL}/vendors/${vendor.slug}`, lastmod: vendor.updatedAt.toISOString().slice(0, 10), changefreq: "monthly", priority: vendor.featured ? 0.8 : 0.7 })),
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map((entry) => `  <url><loc>${entry.loc}</loc><lastmod>${entry.lastmod}</lastmod><changefreq>${entry.changefreq}</changefreq><priority>${entry.priority.toFixed(1)}</priority></url>`).join("\n")}\n</urlset>\n`;

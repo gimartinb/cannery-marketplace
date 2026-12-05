@@ -1,6 +1,6 @@
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { Link } from "wouter";
-import { GIFT_FACT_ICONS, GiftAmounts, GiftCardArt, useGiftCardUrl } from "@/components/GiftCards";
+import { GIFT_FACT_ICONS, GiftAmounts, GiftCardArt, useGiftCardUrl, useGiftCardsOn } from "@/components/GiftCards";
 import PageMeta from "@/components/PageMeta";
 import SiteShell from "@/components/SiteShell";
 import { StoreHoursList } from "@/components/StoreHours";
@@ -9,6 +9,7 @@ import { Txt } from "@/lib/siteText";
 /** Gift cards: sold in store, good with every maker, any amount, never expire. */
 export default function GiftCardsPage() {
   const onlineUrl = useGiftCardUrl();
+  if (!useGiftCardsOn()) return <SiteShell><PageMeta canonicalPath="/gift-cards" noIndex title="Gift cards" description="Ask about gift cards at The Cannery Marketplace in Gilroy." /><main><section className="page-hero"><div className="site-container page-hero-content"><p className="eyebrow"><Txt k="giftcards.hero.eyebrow" /></p><h1 className="display"><Txt k="giftcards.off.title" /></h1><p><Txt k="giftcards.off.body" /></p><Link className="button-primary" href="/vendors">Explore local makers <ArrowRight size={14} aria-hidden="true" /></Link></div></section></main></SiteShell>;
   return <SiteShell>
     <PageMeta canonicalPath="/gift-cards" title="Gift cards for local Gilroy makers" description="Give a Cannery Marketplace gift card: good with every maker in the store, any amount, and it never expires. Available at our Gilroy marketplace." />
     <main>

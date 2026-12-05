@@ -6,6 +6,7 @@ import { notifyError, notifySuccess } from "@/lib/notify";
 import { trpc } from "@/lib/trpc";
 import { CHECKOUT_PROVIDERS, DEFAULT_COMMERCE, GIFT_REQUEST_STATUSES, type CommerceSettings, type GiftBoxInput } from "@shared/gifts";
 import { useEmailComposer } from "@/components/EmailComposer";
+import { GiftCardsSwitch } from "@/components/GiftCards";
 
 type Box = GiftBoxInput & { id: number; slug: string };
 const EMPTY_BOX: GiftBoxInput = { name: "", price: "", description: "", details: "", imageUrl: "", checkoutUrl: "", externalItemId: "", externalVariationId: "", corporateOnly: false, active: true, displayOrder: 100 };
@@ -134,6 +135,7 @@ export default function GiftsPanel({ enabled, onRefresh }: { enabled: boolean; o
 
   return <section className="admin-content">
     <div className="admin-section-heading"><div><p className="eyebrow">Hidden until you turn it on</p><h2>Gifts and corporate</h2><p>Set up gift boxes and corporate gifting now, and show them when you are ready. The words on these pages are in Site text.</p></div></div>
+    <GiftCardsSwitch />
     <VisibilityCard enabled={enabled} onChanged={onRefresh} />
     <div className="application-filters" role="tablist" aria-label="Gifts sections"><button type="button" role="tab" aria-selected={view === "boxes"} className={view === "boxes" ? "active" : ""} onClick={() => setView("boxes")}>Gift boxes and checkout</button><button type="button" role="tab" aria-selected={view === "requests"} className={view === "requests" ? "active" : ""} onClick={() => setView("requests")}>Corporate requests {newRequests > 0 && <span>{newRequests}</span>}</button></div>
     {view === "requests" ? <RequestsList /> : data.isLoading ? <div className="admin-empty"><Loader2 className="animate-spin" /></div> : <>

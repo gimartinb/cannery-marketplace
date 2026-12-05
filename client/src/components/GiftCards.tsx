@@ -1,8 +1,8 @@
-import { ArrowRight, CalendarCheck, ExternalLink, Gift, Infinity as InfinityIcon, Loader2, Save, Store } from "lucide-react";
+import { ArrowRight, CalendarCheck, ExternalLink, Eye, Gift, Infinity as InfinityIcon, Loader2, Save, Store } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { notifyError, notifySuccess } from "@/lib/notify";
-import { Txt, usePlainText } from "@/lib/siteText";
+import { Txt, useOwnerPreview, usePlainText } from "@/lib/siteText";
 import { trpc } from "@/lib/trpc";
 import { giftCardUrlSchema, parseGiftAmounts } from "@shared/giftCards";
 
@@ -10,6 +10,22 @@ import { giftCardUrlSchema, parseGiftAmounts } from "@shared/giftCards";
 export function useGiftCardUrl() {
   const { data } = trpc.settings.public.useQuery(undefined, { staleTime: 5 * 60_000 });
   return data?.giftCardUrl ?? "";
+}
+
+/** Whether gift cards show on the site. Owners previewing always see them. */
+export function useGiftCardsOn() {
+  const ownerPreview = useOwnerPreview();
+  const { data } = trpc.settings.public.useQuery(undefined, { staleTime: 5 * 60_000 });
+  return ownerPreview || data?.giftCardsEnabled !== false;
+}
+
+/** Owner switch: show or hide gift cards everywhere on the site (Edit pages, Gift cards). */
+export function GiftCardsSwitch() {
+  const utils = trpc.useUtils();
+  const { data } = trpc.settings.public.useQuery(undefined, { staleTime: 5 * 60_000 });
+  const enabled = data?.giftCardsEnabled !== false;
+  const update = trpc.adminPortal.setGiftCardsEnabled.useMutation({ onSuccess: async (_result, input) => { notifySuccess(input.enabled ? "Gift cards are on" : "Gift cards are hidden", { description: input.enabled ? "The home page section, the Gift cards page, and the footer link are showing." : "The home page section, the Gift cards page, and the footer link are hidden. Nothing is lost.", link: input.enabled ? { label: "View the page", href: "/gift-cards" } : undefined }); await utils.settings.public.invalidate(); }, onError: (error) => notifyError(error, "Setting not changed") });
+  return <div className="secure-admin-card feature-setting-card"><div><Gift size={23} /><div><strong>Show gift cards on the website</strong><p>Controls the gift card section on the home page, the Gift cards page, and the footer link. While hidden, nothing is lost and you can turn it back on anytime. Use Preview to see it as a visitor would.</p></div></div><div className="review-actions"><a className="button-plain compact-button" href="/gift-cards?preview=drafts" target="_blank" rel="noreferrer"><Eye size={13} /> Preview</a><label className="toggle-label large-toggle"><input type="checkbox" checked={enabled} disabled={update.isPending || !data} onChange={(event) => update.mutate({ enabled: event.target.checked })} /><span className="fake-toggle" /> {enabled ? "On" : "Hidden"}</label></div></div>;
 }
 
 /** A small illustrated gift card (decorative). */
@@ -31,6 +47,7 @@ export function GiftAmounts() {
 
 /** Home page section that points to the gift card page. */
 export function GiftCardBand() {
+  if (!useGiftCardsOn()) return null;
   return <section className="gift-card-band" aria-labelledby="home-giftcards-title"><div className="site-container gift-card-band-inner">
     <GiftCardArt amount={50} />
     <div><p className="eyebrow"><Txt k="home.giftcards.eyebrow" /></p><h2 className="display" id="home-giftcards-title"><Txt k="home.giftcards.title" /></h2><p><Txt k="home.giftcards.body" /></p>

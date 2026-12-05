@@ -253,6 +253,8 @@ export const SITE_TEXT: SiteTextBlock[] = [
     ["buy.onlineBody", "How to buy: text (when the online link is set)", "paragraph", "Buy a gift card online and send it by email, or pick one up at the register during store hours."],
     ["buy.online", "Buy online button", "button", "Buy a gift card online"],
     ["buy.visit", "Plan your visit button", "button", "Hours and directions"],
+    ["off.title", "Page shown while gift cards are hidden: heading", "heading", "Gift cards are *coming back soon.*"],
+    ["off.body", "Page shown while gift cards are hidden: text", "paragraph", "Ask our team in store about gift cards, or explore our local makers in the meantime."],
   ]),
   ...page("gifts", [
     ["hero.eyebrow", "Top banner: small label", "eyebrow", "Send something made nearby"],
